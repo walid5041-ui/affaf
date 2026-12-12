@@ -53,6 +53,7 @@ th{background:var(--hi);font-weight:600}
 .rc span,.rc small{color:var(--mu);font-size:14px}
 .bd{font-style:normal;font-size:12px;background:var(--hi);color:var(--ac);padding:1px 8px;border-radius:10px;margin-inline-end:4px}
 .x{border:0;background:none;color:var(--dg);font:600 13px Cairo,Tahoma,sans-serif;cursor:pointer}
+.lk{font:600 14px Cairo,Tahoma,sans-serif;text-decoration:none;border:1px solid var(--br);border-radius:4px;padding:3px 12px;margin-inline-end:6px;color:var(--ac);background:var(--cd);display:inline-block}.lk.wa{color:#198a52;border-color:#198a52}.ac{margin-block:6px}
 .note{font-size:13px;color:var(--mu);margin-top:16px}
 @media screen and (max-width:700px){.w{padding:10px}h1{font-size:21px}.bar .in,#wsel{width:100%}table{min-width:0}table,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--mu);border-radius:6px;margin-bottom:10px;padding:4px 8px}td{border:0;border-bottom:1px solid var(--br);text-align:start;display:flex;gap:8px;justify-content:space-between;align-items:center}td:last-child{border:0}td::before{content:attr(data-l);color:var(--mu);font-size:12px;flex:none}.ti{width:60%}}
 @page{size:A4 landscape;margin:12mm}
@@ -94,6 +95,8 @@ appts:[{id:uid(),clientId:b,date:d,time:'15:00',subject:'مراجعة الوثا
 function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(_){S=null}if(!S)S=seed()}
 function persist(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}
 const cn=id=>(S.clients.find(c=>c.id===id)||{}).name||'—';
+const wa=t=>{let n=(t||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='212'+n.slice(1);else if(n.length===9)n='212'+n;return n};
+const act=t=>t?`<a class="lk" href="tel:${e(t.replace(/[^\d+]/g,''))}">اتصال</a><a class="lk wa" target="_blank" rel="noopener" href="https://wa.me/${wa(t)}?text=${encodeURIComponent('السلام عليكم')}">واتساب</a>`:'';
 function rr(r){return `<tr><td data-l="${TH[0]}">${e(r.ref)}</td><td data-l="${TH[1]}">${e(r.num)}</td><td data-l="${TH[2]}">${e(r.judge)}</td><td data-l="${TH[3]}">${e(r.client)}</td><td data-l="${TH[4]}">${e(r.old)}</td><td data-l="${TH[5]}"><input class="ti" data-f="nw" data-id="${r.id}" value="${e(r.nw)}"></td><td data-l="${TH[6]}"><input class="ti" type="date" data-f="next" data-id="${r.id}" value="${e(r.next)}"></td><td class="np">${r.next?(r.done?'<span class="mu">رُحِّل</span>':`<button class="x" data-a="carry" data-v="${r.id}">ترحيل</button>`):''}<button class="x" data-a="del" data-v="rows:${r.id}">${cd==='rows:'+r.id?'تأكيد؟':'حذف'}</button></td></tr>`}
 function tbl(g,d,rs){return `<h3 class="gh">${e(g)}: يوم : ${fd(d)}</h3><div class="sc"><table><thead><tr>${TH.map(x=>`<th>${x}</th>`).join('')}<th class="np"></th></tr></thead><tbody>${rs.sort((a,b)=>a.num.localeCompare(b.num)).map(rr).join('')}</tbody></table></div>`}
 function day(d){const rs=S.rows.filter(r=>r.date===d);return [...new Set(rs.map(r=>r.group))].map(g=>tbl(g,d,rs.filter(r=>r.group===g))).join('')}
@@ -120,7 +123,7 @@ return `<div class="cd fm np"><h3>${f.t}</h3><div class="g">${fl}</div>${dl}<p i
 function listV(){const f=F[tab],s=tab==='cases'||tab==='clients';
 return `<div class="bar"><h2>${T.find(x=>x[0]===tab)[1]}</h2>${s?'<input id="q" class="in" placeholder="بحث">':''}<button class="btn pr" data-a="add" data-v="${tab}">+ ${f.t}</button></div>${adding===tab?formV(tab):''}<div id="list"></div>`}
 function row(t,r){let h;
-if(t==='clients'){const n=S.cases.filter(c=>c.clientId===r.id).length;h=`<b>${e(r.name)}</b><span>البطاقة ${e(r.cin)||'—'}، الهاتف <bdi>${e(r.tel)||'—'}</bdi></span><span>${n} ملف</span><small>${e(r.notes)}</small>`}
+if(t==='clients'){const n=S.cases.filter(c=>c.clientId===r.id).length;h=`<b>${e(r.name)}</b><span>البطاقة ${e(r.cin)||'—'}، الهاتف <bdi>${e(r.tel)||'—'}</bdi></span><span>${n} ملف</span><span class="ac">${act(r.tel)}</span><small>${e(r.notes)}</small>`}
 else if(t==='cases')h=`<b>${e(r.num)} ${e(r.title)}</b>${r.ref?`<span>المرجع ${e(r.ref)}</span>`:''}<span>${e(cn(r.clientId))}، ${e(r.court)}</span><span><i class="bd">${e(r.type)}</i><i class="bd">${e(r.status)}</i></span>`;
 else h=`<b>${lab(r.date,1)} ${e(r.time)}</b><span>${e(cn(r.clientId))}</span><small>${e(r.subject)}</small>`;
 const k=t+':'+r.id;return `<div class="cd rw"><div class="rc">${h}</div><button class="x" data-a="del" data-v="${k}">${cd===k?'تأكيد الحذف؟':'حذف'}</button></div>`}
