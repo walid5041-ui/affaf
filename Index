@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتب الأستاذة عفاف بوواشا – جداول الجلسات</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff4;--cd:#fff;--tx:#18202e;--mu:#5d6878;--br:#cfd6e0;--ac:#1b2a49;--on:#fff;--gd:#b08d3c;--hi:#eef2f8;--dg:#a3262e;--band:#1b2a49;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141d;--cd:#182030;--tx:#e8ecf3;--mu:#98a4b6;--br:#2a3548;--ac:#9db4e0;--on:#0f141d;--gd:#d4af5a;--hi:#1e2a42;--dg:#f2776f;--band:#0d1626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141d;--cd:#182030;--tx:#e8ecf3;--mu:#98a4b6;--br:#2a3548;--ac:#9db4e0;--on:#0f141d;--gd:#d4af5a;--hi:#1e2a42;--dg:#f2776f;--band:#0d1626;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Cairo,Tahoma,sans-serif}
+.w{max-width:1150px;margin:0 auto;padding:16px}
+.band{background:var(--band);color:#fff;border-bottom:3px solid var(--gd)}
+.bw{display:flex;align-items:center;gap:12px;padding-block:12px}
+.bw svg{color:var(--gd);flex:none}
+.bw div{margin-inline-end:auto}
+h1{font:700 26px Amiri,'Times New Roman',serif;margin:0;line-height:1.3}
+.bw small{color:#d9c58f}
+h2,h3{margin:0;font-size:18px}
+.mu{color:var(--mu)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-bottom:12px;border-bottom:1px solid var(--br)}
+.tab{border:0;background:none;color:var(--mu);font:600 15px Cairo,Tahoma,sans-serif;padding:8px 16px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab.on{color:var(--ac);border-color:var(--gd)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar h2{margin-inline-end:auto}
+.btn{font:600 14px Cairo,Tahoma,sans-serif;border:1px solid var(--br);background:var(--cd);color:var(--tx);border-radius:4px;padding:6px 12px;cursor:pointer}
+.pr{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.in{width:100%;font:400 15px Cairo,Tahoma,sans-serif;padding:7px 9px;border:1px solid var(--br);border-radius:4px;background:var(--bg);color:var(--tx)}
+.bar .in{width:200px}#wsel{width:auto;min-width:250px}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+.cd{background:var(--cd);border:1px solid var(--br);border-radius:6px;padding:12px;margin-bottom:8px}
+.fm{border-color:var(--gd)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+label{font-size:13px;color:var(--mu);display:block}
+.er{color:var(--dg);min-height:1.4em;margin:0}
+.row{display:flex;gap:8px}
+.ul{margin:6px 0 0;padding-inline-start:20px;font-size:14px}
+.paper{background:var(--cd);border:1px solid var(--br);border-top:4px solid var(--gd);padding:18px}
+.lh{display:flex;justify-content:space-between;gap:12px;font-family:Amiri,'Times New Roman',serif;font-size:17px;line-height:1.6;margin-bottom:16px}
+.lh div[dir=ltr]{text-align:left}
+.gh{text-align:center;margin:18px 0 6px;font-size:16px}
+.dn{margin:24px 0 0;color:var(--ac);border-bottom:2px solid var(--gd);display:inline-block}
+.sc{overflow-x:auto}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--mu);padding:5px 8px;text-align:center;vertical-align:top}
+th{background:var(--hi);font-weight:600}
+.ti{width:100%;border:0;border-bottom:1px dashed var(--br);background:transparent;color:var(--tx);font:inherit;padding:2px}
+.rw{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rc{display:flex;flex-direction:column}
+.rc span,.rc small{color:var(--mu);font-size:14px}
+.bd{font-style:normal;font-size:12px;background:var(--hi);color:var(--ac);padding:1px 8px;border-radius:10px;margin-inline-end:4px}
+.x{border:0;background:none;color:var(--dg);font:600 13px Cairo,Tahoma,sans-serif;cursor:pointer}
+.note{font-size:13px;color:var(--mu);margin-top:16px}
+@media screen and (max-width:700px){.w{padding:10px}h1{font-size:21px}.bar .in,#wsel{width:100%}table{min-width:0}table,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--mu);border-radius:6px;margin-bottom:10px;padding:4px 8px}td{border:0;border-bottom:1px solid var(--br);text-align:start;display:flex;gap:8px;justify-content:space-between;align-items:center}td:last-child{border:0}td::before{content:attr(data-l);color:var(--mu);font-size:12px;flex:none}.ti{width:60%}}
+@page{size:A4 landscape;margin:12mm}
+@media print{.np,.band,nav,.note{display:none!important}body,.paper{background:#fff;color:#000;border:0;padding:0}th{background:#eee}th,td{border-color:#000}.ti{border:0;color:#000}.w{padding:0}.dn~.dn{break-before:page}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="band"><div class="w bw"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v34M14 40h20M8 14h32M8 14L2 28a6 6 0 0 0 12 0zM40 14l-6 14a6 6 0 0 0 12 0z"/></svg><div><h1>مكتب الأستاذة عفاف بوواشا</h1><small>محامية بهيئة الجديدة</small></div><span id="today"></span></div></div>
+<div class="w">
+<nav id="nav"></nav>
+<main id="app"></main>
+<p class="note">نسخة تجريبية: المعطيات محفوظة في هذا المتصفح فقط. النسخة الحقيقية تحتاج حسابات دخول وقاعدة بيانات مؤمَّنة تحترم القانون 09-08.</p>
+</div>
+<script>
+const K='bouacha_v1',M=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'],D=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const T=[['sheet','جداول الجلسات'],['cases','الملفات'],['clients','الموكلون'],['appts','المواعيد']];
+const G=['جنحي سير ابتدائي','جنحي تلبسي','اجتماعي استئنافي','تطليق للشقاق','حالة مدنية','نزاع شغل','حادث شغل','نفقة','مدني','تجاري','عقاري','إداري'];
+const TH=['المرجع','رقم الملف','القاضي','الموكل','الإجراء القديم','الإجراء الجديد','الجلسة المقبلة'];
+const F={
+rows:{t:'سطر جديد',r:['date','group','num'],f:[['date','التاريخ','date'],['group','نوع الجلسة','dl:g'],['ref','المرجع'],['num','رقم الملف'],['judge','القاضي'],['client','الموكل','dl:c'],['old','الإجراء القديم']]},
+clients:{t:'موكل جديد',r:['name'],f:[['name','الاسم الكامل'],['cin','رقم البطاقة الوطنية'],['tel','الهاتف','tel'],['notes','ملاحظات','area']]},
+cases:{t:'ملف جديد',r:['num','title','clientId'],f:[['num','رقم الملف'],['title','الموضوع'],['clientId','الموكل','sel:clients'],['court','المحكمة'],['type','نوع القضية','opt:مدني,جنحي,تجاري,أسرة,عقاري,إداري,شغل'],['status','الحالة','opt:جاري,مؤجل,محكوم,مغلق']]},
+appts:{t:'موعد جديد',r:['clientId','date'],f:[['clientId','الموكل','sel:clients'],['date','التاريخ','date'],['time','الساعة','time'],['subject','الموضوع']]}};
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const monday=s=>addD(s,-((new Date(s+'T12:00').getDay()+6)%7));
+const nwd=s=>{const w=new Date(s+'T12:00').getDay();return w===6?addD(s,2):w===0?addD(s,1):s};
+const TD=iso(new Date()),fd=d=>d.replace(/-/g,'/');
+const lab=(d,y)=>{const x=new Date(d+'T12:00');return x.getDate()+' '+M[x.getMonth()]+(y?' '+x.getFullYear():'')};
+let S,tab='sheet',mode='day',sel=nwd(TD),wk=monday(sel),adding=null,cd=null,keep={};
+function seed(){const d=nwd(TD),n=addD(d,1),a=uid(),b=uid();
+const r=(date,group,ref,num,client,old)=>({id:uid(),date,group,ref,num,judge:'',client,old,nw:'',next:''});
+return{clients:[{id:a,name:'محمد الأمين',cin:'',tel:'0661000000',notes:''},{id:b,name:'سعاد العلمي',cin:'',tel:'0662000000',notes:''}],
+cases:[{id:uid(),num:'2026/1502/101',title:'نزاع شغل',clientId:a,court:'ابتدائية الجديدة',type:'شغل',status:'جاري'}],
+rows:[r(d,'جنحي سير ابتدائي','12','2026/2402/301','محمد الأمين','لجوابهم'),r(d,'جنحي سير ابتدائي','18','2026/2402/305','سعاد العلمي','لجواب الخصم'),r(d,'اجتماعي استئنافي','7','2026/1502/101','محمد الأمين','إحالة على النيابة العامة'),r(n,'تطليق للشقاق','','2026/1626/410','سعاد العلمي','أول جلسة')],
+appts:[{id:uid(),clientId:b,date:d,time:'15:00',subject:'مراجعة الوثائق'}]}}
+function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(_){S=null}if(!S)S=seed()}
+function persist(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}
+const cn=id=>(S.clients.find(c=>c.id===id)||{}).name||'—';
+function rr(r){return `<tr><td data-l="${TH[0]}">${e(r.ref)}</td><td data-l="${TH[1]}">${e(r.num)}</td><td data-l="${TH[2]}">${e(r.judge)}</td><td data-l="${TH[3]}">${e(r.client)}</td><td data-l="${TH[4]}">${e(r.old)}</td><td data-l="${TH[5]}"><input class="ti" data-f="nw" data-id="${r.id}" value="${e(r.nw)}"></td><td data-l="${TH[6]}"><input class="ti" type="date" data-f="next" data-id="${r.id}" value="${e(r.next)}"></td><td class="np">${r.next?(r.done?'<span class="mu">رُحِّل</span>':`<button class="x" data-a="carry" data-v="${r.id}">ترحيل</button>`):''}<button class="x" data-a="del" data-v="rows:${r.id}">${cd==='rows:'+r.id?'تأكيد؟':'حذف'}</button></td></tr>`}
+function tbl(g,d,rs){return `<h3 class="gh">${e(g)}: يوم : ${fd(d)}</h3><div class="sc"><table><thead><tr>${TH.map(x=>`<th>${x}</th>`).join('')}<th class="np"></th></tr></thead><tbody>${rs.sort((a,b)=>a.num.localeCompare(b.num)).map(rr).join('')}</tbody></table></div>`}
+function day(d){const rs=S.rows.filter(r=>r.date===d);return [...new Set(rs.map(r=>r.group))].map(g=>tbl(g,d,rs.filter(r=>r.group===g))).join('')}
+function weeks(){const s=new Set(S.rows.map(r=>monday(r.date)));s.add(wk);s.add(monday(TD));return [...s].sort()}
+function wsel(){const by={};weeks().forEach(w=>{const x=new Date(w+'T12:00'),k=M[x.getMonth()]+' '+x.getFullYear();(by[k]=by[k]||[]).push(w)});
+return `<select id="wsel" class="in">${Object.entries(by).map(([k,ws])=>`<optgroup label="${k}">${ws.map(w=>{const n=S.rows.filter(r=>monday(r.date)===w).length;return `<option value="${w}"${w===wk?' selected':''}>${lab(w)} إلى ${lab(addD(w,5))} (${n})</option>`}).join('')}</optgroup>`).join('')}</select>`}
+function sheetV(){const days=mode==='day'?[sel]:[...Array(6)].map((_,i)=>addD(wk,i));
+const nav=mode==='day'?`<button class="btn" data-a="dp">اليوم السابق</button><input id="dsel" class="in" type="date" value="${sel}"><button class="btn" data-a="dn">اليوم التالي</button>`:`<button class="btn" data-a="pv">الأسبوع السابق</button>${wsel()}<button class="btn" data-a="nx">الأسبوع التالي</button>`;
+const body=days.map((d,i)=>{const h=day(d);return h?(mode==='week'?`<h2 class="dn">${D[i]}</h2>`:'')+h:''}).join('')||'<p class="mu">لا توجد جلسات في هذه الفترة. أضف أول سطر.</p>';
+const ap=S.appts.filter(a=>days.includes(a.date)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(a=>`<li>${fd(a.date)} ${e(a.time)} ${e(cn(a.clientId))} ${e(a.subject)}</li>`).join('');
+return `<div class="bar np"><button class="btn${mode==='day'?' pr':''}" data-a="md" data-v="day">جدول اليوم</button><button class="btn${mode==='week'?' pr':''}" data-a="md" data-v="week">جدول الأسبوع</button>${nav}<button class="btn pr" data-a="add" data-v="rows">+ سطر جديد</button><button class="btn" data-a="prt">طباعة</button></div>${adding==='rows'?formV('rows'):''}${ap?`<div class="cd np"><b>المواعيد</b><ul class="ul">${ap}</ul></div>`:''}<div class="paper"><div class="lh"><div><b>عفاف بوواشا</b><br>المحامية<br>بهيئة المحامين بالجديدة</div><div dir="ltr"><b>Maître Affaf Bouacha</b><br>Avocate au Barreau d’El Jadida</div></div>${body}</div>`}
+function formV(t){const f=F[t];
+const fl=f.f.map(([k,l,ty])=>{let c;
+if(ty==='area')c=`<textarea id="f_${k}" class="in" rows="2"></textarea>`;
+else if(ty&&ty.startsWith('sel:'))c=`<select id="f_${k}" class="in">${S[ty.slice(4)].map(o=>`<option value="${o.id}">${e(o.name||o.num+' '+o.title)}</option>`).join('')}</select>`;
+else if(ty&&ty.startsWith('opt:'))c=`<select id="f_${k}" class="in">${ty.slice(4).split(',').map(o=>`<option>${o}</option>`).join('')}</select>`;
+else if(ty&&ty.startsWith('dl:'))c=`<input id="f_${k}" class="in" list="dl_${ty.slice(3)}" value="${e(keep[k]||'')}">`;
+else c=`<input id="f_${k}" class="in" type="${ty||'text'}"${ty==='date'?` value="${e(keep[k]||sel)}"`:''}>`;
+return `<label>${l}${c}</label>`}).join('');
+const dl=`<datalist id="dl_g">${[...new Set([...G,...S.rows.map(r=>r.group)])].map(o=>`<option value="${e(o)}">`).join('')}</datalist><datalist id="dl_c">${S.clients.map(c=>`<option value="${e(c.name)}">`).join('')}</datalist>`;
+return `<div class="cd fm np"><h3>${f.t}</h3><div class="g">${fl}</div>${dl}<p id="err" class="er"></p><div class="row"><button class="btn pr" data-a="save">حفظ</button><button class="btn" data-a="cancel">إغلاق</button></div></div>`}
+function listV(){const f=F[tab],s=tab==='cases'||tab==='clients';
+return `<div class="bar"><h2>${T.find(x=>x[0]===tab)[1]}</h2>${s?'<input id="q" class="in" placeholder="بحث">':''}<button class="btn pr" data-a="add" data-v="${tab}">+ ${f.t}</button></div>${adding===tab?formV(tab):''}<div id="list"></div>`}
+function row(t,r){let h;
+if(t==='clients'){const n=S.cases.filter(c=>c.clientId===r.id).length;h=`<b>${e(r.name)}</b><span>البطاقة ${e(r.cin)||'—'}، الهاتف <bdi>${e(r.tel)||'—'}</bdi></span><span>${n} ملف</span><small>${e(r.notes)}</small>`}
+else if(t==='cases')h=`<b>${e(r.num)} ${e(r.title)}</b><span>${e(cn(r.clientId))}، ${e(r.court)}</span><span><i class="bd">${e(r.type)}</i><i class="bd">${e(r.status)}</i></span>`;
+else h=`<b>${lab(r.date,1)} ${e(r.time)}</b><span>${e(cn(r.clientId))}</span><small>${e(r.subject)}</small>`;
+const k=t+':'+r.id;return `<div class="cd rw"><div class="rc">${h}</div><button class="x" data-a="del" data-v="${k}">${cd===k?'تأكيد الحذف؟':'حذف'}</button></div>`}
+function drawList(){const q=(($('#q')||{}).value||'').trim().toLowerCase();let rs=S[tab];
+if(tab==='appts')rs=[...rs].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+rs=rs.filter(r=>(Object.values(r).join(' ')+cn(r.clientId)).toLowerCase().includes(q));
+$('#list').innerHTML=rs.map(r=>row(tab,r)).join('')||'<p class="mu">لا توجد بيانات. أضف أول سجل بالزر أعلاه.</p>'}
+function render(){$('#nav').innerHTML=T.map(([k,l])=>`<button class="tab${tab===k?' on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('');
+$('#app').innerHTML=tab==='sheet'?sheetV():listV();if(tab!=='sheet')drawList()}
+function save1(){const f=F[adding],o={id:uid()};f.f.forEach(([k])=>o[k]=($('#f_'+k).value||'').trim());
+if(f.r.some(k=>!o[k])){$('#err').textContent='المرجو ملء الحقول الإلزامية، وإضافة موكل أولا إذا كانت القائمة فارغة';return}
+if(adding==='rows'){Object.assign(o,{nw:'',next:''});keep={date:o.date,group:o.group};sel=o.date;wk=monday(o.date);S.rows.push(o);persist();render();return}
+S[adding].push(o);persist();adding=null;render()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+if(a==='save'){save1();return}
+if(a==='prt'){window.print();return}
+if(a==='del'){if(cd===v){const[t,id]=v.split(':');S[t]=S[t].filter(x=>x.id!==id);persist();cd=null}else cd=v;tab==='sheet'?render():drawList();return}
+cd=null;
+if(a==='tab'){tab=v;adding=null}
+else if(a==='md'){if(v==='day'&&mode==='week')sel=nwd(wk);mode=v;wk=monday(sel)}
+else if(a==='dp')sel=addD(sel,-1);else if(a==='dn')sel=addD(sel,1);
+else if(a==='pv')wk=addD(wk,-7);else if(a==='nx')wk=addD(wk,7);
+else if(a==='add'){tab=v==='rows'?'sheet':v;adding=v;keep={}}
+else if(a==='cancel')adding=null;
+else if(a==='carry'){const r=S.rows.find(x=>x.id===v);if(r&&r.next&&!r.done){S.rows.push({...r,id:uid(),date:r.next,old:r.nw||r.old,nw:'',next:'',done:0});r.done=1;persist()}}
+render()});
+document.addEventListener('change',ev=>{const t=ev.target;
+if(t.id==='dsel'&&t.value){sel=t.value;render();return}
+if(t.id==='wsel'&&t.value){wk=t.value;render();return}
+if(t.dataset.f){const r=S.rows.find(x=>x.id===t.dataset.id);if(r){r[t.dataset.f]=t.value;persist();if(t.dataset.f==='next')render()}}});
+document.addEventListener('input',ev=>{if(ev.target.id==='q')drawList()});
+$('#today').textContent=lab(TD,1);load();render();
+</script>
+</body>
+</html>
