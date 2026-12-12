@@ -74,7 +74,7 @@ const TH=['المرجع','رقم الملف','القاضي','الموكل','ال
 const F={
 rows:{t:'سطر جديد',r:['date','group','num'],f:[['date','التاريخ','date'],['group','نوع الجلسة','dl:g'],['ref','المرجع'],['num','رقم الملف'],['judge','القاضي'],['client','الموكل','dl:c'],['old','الإجراء القديم']]},
 clients:{t:'موكل جديد',r:['name'],f:[['name','الاسم الكامل'],['cin','رقم البطاقة الوطنية'],['tel','الهاتف','tel'],['notes','ملاحظات','area']]},
-cases:{t:'ملف جديد',r:['num','title','clientId'],f:[['num','رقم الملف'],['title','الموضوع'],['clientId','الموكل','sel:clients'],['court','المحكمة'],['type','نوع القضية','opt:مدني,جنحي,تجاري,أسرة,عقاري,إداري,شغل'],['status','الحالة','opt:جاري,مؤجل,محكوم,مغلق']]},
+cases:{t:'ملف جديد',r:['num','title','clientId'],f:[['ref','المرجع'],['num','رقم الملف'],['title','الموضوع'],['clientId','الموكل','sel:clients'],['court','المحكمة'],['type','نوع القضية','opt:مدني,جنحي,تجاري,أسرة,عقاري,إداري,شغل'],['status','الحالة','opt:جاري,مؤجل,محكوم,مغلق']]},
 appts:{t:'موعد جديد',r:['clientId','date'],f:[['clientId','الموكل','sel:clients'],['date','التاريخ','date'],['time','الساعة','time'],['subject','الموضوع']]}};
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
 const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -97,6 +97,8 @@ const cn=id=>(S.clients.find(c=>c.id===id)||{}).name||'—';
 function rr(r){return `<tr><td data-l="${TH[0]}">${e(r.ref)}</td><td data-l="${TH[1]}">${e(r.num)}</td><td data-l="${TH[2]}">${e(r.judge)}</td><td data-l="${TH[3]}">${e(r.client)}</td><td data-l="${TH[4]}">${e(r.old)}</td><td data-l="${TH[5]}"><input class="ti" data-f="nw" data-id="${r.id}" value="${e(r.nw)}"></td><td data-l="${TH[6]}"><input class="ti" type="date" data-f="next" data-id="${r.id}" value="${e(r.next)}"></td><td class="np">${r.next?(r.done?'<span class="mu">رُحِّل</span>':`<button class="x" data-a="carry" data-v="${r.id}">ترحيل</button>`):''}<button class="x" data-a="del" data-v="rows:${r.id}">${cd==='rows:'+r.id?'تأكيد؟':'حذف'}</button></td></tr>`}
 function tbl(g,d,rs){return `<h3 class="gh">${e(g)}: يوم : ${fd(d)}</h3><div class="sc"><table><thead><tr>${TH.map(x=>`<th>${x}</th>`).join('')}<th class="np"></th></tr></thead><tbody>${rs.sort((a,b)=>a.num.localeCompare(b.num)).map(rr).join('')}</tbody></table></div>`}
 function day(d){const rs=S.rows.filter(r=>r.date===d);return [...new Set(rs.map(r=>r.group))].map(g=>tbl(g,d,rs.filter(r=>r.group===g))).join('')}
+function QK(){const m=monday(TD),q=[['t','جدول اليوم',mode==='day'&&sel===TD],['tm','جدول الغد',mode==='day'&&sel===addD(TD,1)],['cw','جدول الأسبوع الحالي',mode==='week'&&wk===m],['nw','جدول الأسبوع المقبل',mode==='week'&&wk===addD(m,7)]];
+return q.map(([k,l,on])=>`<button class="btn${on?' pr':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}
 function weeks(){const s=new Set(S.rows.map(r=>monday(r.date)));s.add(wk);s.add(monday(TD));return [...s].sort()}
 function wsel(){const by={};weeks().forEach(w=>{const x=new Date(w+'T12:00'),k=M[x.getMonth()]+' '+x.getFullYear();(by[k]=by[k]||[]).push(w)});
 return `<select id="wsel" class="in">${Object.entries(by).map(([k,ws])=>`<optgroup label="${k}">${ws.map(w=>{const n=S.rows.filter(r=>monday(r.date)===w).length;return `<option value="${w}"${w===wk?' selected':''}>${lab(w)} إلى ${lab(addD(w,5))} (${n})</option>`}).join('')}</optgroup>`).join('')}</select>`}
@@ -104,7 +106,7 @@ function sheetV(){const days=mode==='day'?[sel]:[...Array(6)].map((_,i)=>addD(wk
 const nav=mode==='day'?`<button class="btn" data-a="dp">اليوم السابق</button><input id="dsel" class="in" type="date" value="${sel}"><button class="btn" data-a="dn">اليوم التالي</button>`:`<button class="btn" data-a="pv">الأسبوع السابق</button>${wsel()}<button class="btn" data-a="nx">الأسبوع التالي</button>`;
 const body=days.map((d,i)=>{const h=day(d);return h?(mode==='week'?`<h2 class="dn">${D[i]}</h2>`:'')+h:''}).join('')||'<p class="mu">لا توجد جلسات في هذه الفترة. أضف أول سطر.</p>';
 const ap=S.appts.filter(a=>days.includes(a.date)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(a=>`<li>${fd(a.date)} ${e(a.time)} ${e(cn(a.clientId))} ${e(a.subject)}</li>`).join('');
-return `<div class="bar np"><button class="btn${mode==='day'?' pr':''}" data-a="md" data-v="day">جدول اليوم</button><button class="btn${mode==='week'?' pr':''}" data-a="md" data-v="week">جدول الأسبوع</button>${nav}<button class="btn pr" data-a="add" data-v="rows">+ سطر جديد</button><button class="btn" data-a="prt">طباعة</button></div>${adding==='rows'?formV('rows'):''}${ap?`<div class="cd np"><b>المواعيد</b><ul class="ul">${ap}</ul></div>`:''}<div class="paper"><div class="lh"><div><b>عفاف بوواشا</b><br>المحامية<br>بهيئة المحامين بالجديدة</div><div dir="ltr"><b>Maître Affaf Bouacha</b><br>Avocate au Barreau d’El Jadida</div></div>${body}</div>`}
+return `<div class="bar np">${QK()}</div><div class="bar np"><button class="btn${mode==='day'?' pr':''}" data-a="md" data-v="day">اختيار يوم</button><button class="btn${mode==='week'?' pr':''}" data-a="md" data-v="week">اختيار أسبوع</button>${nav}<button class="btn pr" data-a="add" data-v="rows">+ سطر جديد</button><button class="btn" data-a="prt">طباعة</button></div>${adding==='rows'?formV('rows'):''}${ap?`<div class="cd np"><b>المواعيد</b><ul class="ul">${ap}</ul></div>`:''}<div class="paper"><div class="lh"><div><b>عفاف بوواشا</b><br>المحامية<br>بهيئة المحامين بالجديدة</div><div dir="ltr"><b>Maître Affaf Bouacha</b><br>Avocate au Barreau d’El Jadida</div></div>${body}</div>`}
 function formV(t){const f=F[t];
 const fl=f.f.map(([k,l,ty])=>{let c;
 if(ty==='area')c=`<textarea id="f_${k}" class="in" rows="2"></textarea>`;
@@ -119,7 +121,7 @@ function listV(){const f=F[tab],s=tab==='cases'||tab==='clients';
 return `<div class="bar"><h2>${T.find(x=>x[0]===tab)[1]}</h2>${s?'<input id="q" class="in" placeholder="بحث">':''}<button class="btn pr" data-a="add" data-v="${tab}">+ ${f.t}</button></div>${adding===tab?formV(tab):''}<div id="list"></div>`}
 function row(t,r){let h;
 if(t==='clients'){const n=S.cases.filter(c=>c.clientId===r.id).length;h=`<b>${e(r.name)}</b><span>البطاقة ${e(r.cin)||'—'}، الهاتف <bdi>${e(r.tel)||'—'}</bdi></span><span>${n} ملف</span><small>${e(r.notes)}</small>`}
-else if(t==='cases')h=`<b>${e(r.num)} ${e(r.title)}</b><span>${e(cn(r.clientId))}، ${e(r.court)}</span><span><i class="bd">${e(r.type)}</i><i class="bd">${e(r.status)}</i></span>`;
+else if(t==='cases')h=`<b>${e(r.num)} ${e(r.title)}</b>${r.ref?`<span>المرجع ${e(r.ref)}</span>`:''}<span>${e(cn(r.clientId))}، ${e(r.court)}</span><span><i class="bd">${e(r.type)}</i><i class="bd">${e(r.status)}</i></span>`;
 else h=`<b>${lab(r.date,1)} ${e(r.time)}</b><span>${e(cn(r.clientId))}</span><small>${e(r.subject)}</small>`;
 const k=t+':'+r.id;return `<div class="cd rw"><div class="rc">${h}</div><button class="x" data-a="del" data-v="${k}">${cd===k?'تأكيد الحذف؟':'حذف'}</button></div>`}
 function drawList(){const q=(($('#q')||{}).value||'').trim().toLowerCase();let rs=S[tab];
@@ -138,6 +140,7 @@ if(a==='prt'){window.print();return}
 if(a==='del'){if(cd===v){const[t,id]=v.split(':');S[t]=S[t].filter(x=>x.id!==id);persist();cd=null}else cd=v;tab==='sheet'?render():drawList();return}
 cd=null;
 if(a==='tab'){tab=v;adding=null}
+else if(a==='go'){const m=monday(TD);if(v==='t'){mode='day';sel=TD}else if(v==='tm'){mode='day';sel=addD(TD,1)}else if(v==='cw'){mode='week';wk=m;sel=m}else{mode='week';wk=addD(m,7);sel=wk}}
 else if(a==='md'){if(v==='day'&&mode==='week')sel=nwd(wk);mode=v;wk=monday(sel)}
 else if(a==='dp')sel=addD(sel,-1);else if(a==='dn')sel=addD(sel,1);
 else if(a==='pv')wk=addD(wk,-7);else if(a==='nx')wk=addD(wk,7);
