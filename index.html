@@ -73,9 +73,9 @@ const T=[['sheet','جداول الجلسات'],['cases','الملفات'],['clie
 const G=['جنحي سير ابتدائي','جنحي تلبسي','اجتماعي استئنافي','تطليق للشقاق','حالة مدنية','نزاع شغل','حادث شغل','نفقة','مدني','تجاري','عقاري','إداري'];
 const TH=['المرجع','رقم الملف','القاضي','الموكل','الإجراء القديم','الإجراء الجديد','الجلسة المقبلة'];
 const F={
-rows:{t:'سطر جديد',r:['date','group','num'],f:[['date','التاريخ','date'],['group','نوع الجلسة','dl:g'],['ref','المرجع'],['num','رقم الملف'],['judge','القاضي'],['client','الموكل','dl:c'],['old','الإجراء القديم']]},
+rows:{t:'سطر جديد',r:['date','group','num'],f:[['date','التاريخ','date'],['group','نوع الجلسة','dl:g'],['court','المحكمة','dl:t'],['ref','المرجع'],['num','رقم الملف'],['judge','القاضي','dl:j'],['client','الموكل','dl:c'],['tel','هاتف الموكل (اختياري)','tel'],['old','الإجراء القديم']]},
 clients:{t:'موكل جديد',r:['name'],f:[['name','الاسم الكامل'],['cin','رقم البطاقة الوطنية'],['tel','الهاتف','tel'],['notes','ملاحظات','area']]},
-cases:{t:'ملف جديد',r:['num','title','clientId'],f:[['ref','المرجع'],['num','رقم الملف'],['title','الموضوع'],['clientId','الموكل','sel:clients'],['court','المحكمة'],['type','نوع القضية','opt:مدني,جنحي,تجاري,أسرة,عقاري,إداري,شغل'],['status','الحالة','opt:جاري,مؤجل,محكوم,مغلق']]},
+cases:{t:'ملف جديد',r:['num','title','clientId'],f:[['ref','المرجع'],['num','رقم الملف'],['title','الموضوع'],['clientId','الموكل','sel:clients'],['court','المحكمة','dl:t'],['judge','القاضي','dl:j'],['type','نوع القضية','opt:مدني,جنحي,تجاري,أسرة,عقاري,إداري,شغل'],['status','الحالة','opt:جاري,مؤجل,محكوم,مغلق']]},
 appts:{t:'موعد جديد',r:['clientId','date'],f:[['clientId','الموكل','sel:clients'],['date','التاريخ','date'],['time','الساعة','time'],['subject','الموضوع']]}};
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
 const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -92,7 +92,7 @@ return{clients:[{id:a,name:'محمد الأمين',cin:'',tel:'0661000000',notes
 cases:[{id:uid(),num:'2026/1502/101',title:'نزاع شغل',clientId:a,court:'ابتدائية الجديدة',type:'شغل',status:'جاري'}],
 rows:[r(d,'جنحي سير ابتدائي','12','2026/2402/301','محمد الأمين','لجوابهم'),r(d,'جنحي سير ابتدائي','18','2026/2402/305','سعاد العلمي','لجواب الخصم'),r(d,'اجتماعي استئنافي','7','2026/1502/101','محمد الأمين','إحالة على النيابة العامة'),r(n,'تطليق للشقاق','','2026/1626/410','سعاد العلمي','أول جلسة')],
 appts:[{id:uid(),clientId:b,date:d,time:'15:00',subject:'مراجعة الوثائق'}]}}
-function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(_){S=null}if(!S)S=seed()}
+function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(_){S=null}if(!S)S=seed();S.judges=S.judges||[];S.courts=S.courts||[];if(!S.sync){S.rows.forEach(r=>syncRow(r,''));S.sync=1;persist()}}
 function persist(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}
 const cn=id=>(S.clients.find(c=>c.id===id)||{}).name||'—';
 const wa=t=>{let n=(t||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='212'+n.slice(1);else if(n.length===9)n='212'+n;return n};
@@ -118,13 +118,13 @@ else if(ty&&ty.startsWith('opt:'))c=`<select id="f_${k}" class="in">${ty.slice(4
 else if(ty&&ty.startsWith('dl:'))c=`<input id="f_${k}" class="in" list="dl_${ty.slice(3)}" value="${e(keep[k]||'')}">`;
 else c=`<input id="f_${k}" class="in" type="${ty||'text'}"${ty==='date'?` value="${e(keep[k]||sel)}"`:''}>`;
 return `<label>${l}${c}</label>`}).join('');
-const dl=`<datalist id="dl_g">${[...new Set([...G,...S.rows.map(r=>r.group)])].map(o=>`<option value="${e(o)}">`).join('')}</datalist><datalist id="dl_c">${S.clients.map(c=>`<option value="${e(c.name)}">`).join('')}</datalist>`;
+const dl=`<datalist id="dl_g">${[...new Set([...G,...S.rows.map(r=>r.group)])].map(o=>`<option value="${e(o)}">`).join('')}</datalist><datalist id="dl_c">${S.clients.map(c=>`<option value="${e(c.name)}">`).join('')}</datalist><datalist id="dl_j">${judges().map(o=>`<option value="${e(o)}">`).join('')}</datalist><datalist id="dl_t">${courts().map(o=>`<option value="${e(o)}">`).join('')}</datalist>`;
 return `<div class="cd fm np"><h3>${f.t}</h3><div class="g">${fl}</div>${dl}<p id="err" class="er"></p><div class="row"><button class="btn pr" data-a="save">حفظ</button><button class="btn" data-a="cancel">إغلاق</button></div></div>`}
 function listV(){const f=F[tab],s=tab==='cases'||tab==='clients';
 return `<div class="bar"><h2>${T.find(x=>x[0]===tab)[1]}</h2>${s?'<input id="q" class="in" placeholder="بحث">':''}<button class="btn pr" data-a="add" data-v="${tab}">+ ${f.t}</button></div>${adding===tab?formV(tab):''}<div id="list"></div>`}
 function row(t,r){let h;
 if(t==='clients'){const n=S.cases.filter(c=>c.clientId===r.id).length;h=`<b>${e(r.name)}</b><span>البطاقة ${e(r.cin)||'—'}، الهاتف <bdi>${e(r.tel)||'—'}</bdi></span><span>${n} ملف</span><span class="ac">${act(r.tel)}</span><small>${e(r.notes)}</small>`}
-else if(t==='cases')h=`<b>${e(r.num)} ${e(r.title)}</b>${r.ref?`<span>المرجع ${e(r.ref)}</span>`:''}<span>${e(cn(r.clientId))}، ${e(r.court)}</span><span><i class="bd">${e(r.type)}</i><i class="bd">${e(r.status)}</i></span>`;
+else if(t==='cases'){const ds=S.rows.filter(x=>x.num===r.num).flatMap(x=>[x.date,x.next]).filter(d=>d&&d>=TD).sort();h=`<b>${e(r.num)} ${e(r.title)}</b>${r.ref?`<span>المرجع ${e(r.ref)}</span>`:''}<span>${e(cn(r.clientId))}، ${e(r.court)}${r.judge?'، القاضي '+e(r.judge):''}</span><span><i class="bd">${e(r.type)}</i><i class="bd">${e(r.status)}</i></span>${ds[0]?`<small>الجلسة المقبلة ${fd(ds[0])}</small>`:''}`}
 else h=`<b>${lab(r.date,1)} ${e(r.time)}</b><span>${e(cn(r.clientId))}</span><small>${e(r.subject)}</small>`;
 const k=t+':'+r.id;return `<div class="cd rw"><div class="rc">${h}</div><button class="x" data-a="del" data-v="${k}">${cd===k?'تأكيد الحذف؟':'حذف'}</button></div>`}
 function drawList(){const q=(($('#q')||{}).value||'').trim().toLowerCase();let rs=S[tab];
@@ -133,10 +133,19 @@ rs=rs.filter(r=>(Object.values(r).join(' ')+cn(r.clientId)).toLowerCase().includ
 $('#list').innerHTML=rs.map(r=>row(tab,r)).join('')||'<p class="mu">لا توجد بيانات. أضف أول سجل بالزر أعلاه.</p>'}
 function render(){$('#nav').innerHTML=T.map(([k,l])=>`<button class="tab${tab===k?' on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('');
 $('#app').innerHTML=tab==='sheet'?sheetV():listV();if(tab!=='sheet')drawList()}
+const uq=a=>[...new Set(a.filter(Boolean))];
+const judges=()=>uq([...(S.judges||[]),...S.rows.map(r=>r.judge),...S.cases.map(c=>c.judge)]);
+const courts=()=>uq([...(S.courts||[]),...S.cases.map(c=>c.court),...S.rows.map(r=>r.court)]);
+function lists(o){S.judges=S.judges||[];S.courts=S.courts||[];if(o.judge&&!S.judges.includes(o.judge))S.judges.push(o.judge);if(o.court&&!S.courts.includes(o.court))S.courts.push(o.court)}
+function syncRow(o,tl){lists(o);let c=o.client?S.clients.find(x=>x.name===o.client):null;
+if(o.client&&!c){c={id:uid(),name:o.client,cin:'',tel:tl||'',notes:''};S.clients.push(c)}else if(c&&tl)c.tel=tl;
+if(o.num){const k=S.cases.find(x=>x.num===o.num);
+if(!k)S.cases.push({id:uid(),num:o.num,ref:o.ref||'',title:o.group||'',clientId:c?c.id:'',court:o.court||'',judge:o.judge||'',type:'',status:'جاري'});
+else{if(!k.ref&&o.ref)k.ref=o.ref;if(!k.clientId&&c)k.clientId=c.id;if(!k.court&&o.court)k.court=o.court;if(!k.judge&&o.judge)k.judge=o.judge}}}
 function save1(){const f=F[adding],o={id:uid()};f.f.forEach(([k])=>o[k]=($('#f_'+k).value||'').trim());
 if(f.r.some(k=>!o[k])){$('#err').textContent='المرجو ملء الحقول الإلزامية، وإضافة موكل أولا إذا كانت القائمة فارغة';return}
-if(adding==='rows'){Object.assign(o,{nw:'',next:''});keep={date:o.date,group:o.group};sel=o.date;wk=monday(o.date);S.rows.push(o);persist();render();return}
-S[adding].push(o);persist();adding=null;render()}
+if(adding==='rows'){const tl=o.tel;delete o.tel;Object.assign(o,{nw:'',next:''});syncRow(o,tl);keep={date:o.date,group:o.group};sel=o.date;wk=monday(o.date);S.rows.push(o);persist();render();return}
+if(adding==='cases')lists(o);S[adding].push(o);persist();adding=null;render()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
 if(a==='save'){save1();return}
 if(a==='prt'){window.print();return}
@@ -154,6 +163,10 @@ render()});
 document.addEventListener('change',ev=>{const t=ev.target;
 if(t.id==='dsel'&&t.value){sel=t.value;render();return}
 if(t.id==='wsel'&&t.value){wk=t.value;render();return}
+if(t.id==='f_num'){const k=S.cases.find(x=>x.num===t.value.trim());if(k){const sv=(id,v)=>{const el=$('#f_'+id);if(el&&!el.value&&v)el.value=v};const lr=[...S.rows].reverse().find(x=>x.num===k.num);
+if(lr){sv('judge',lr.judge);sv('group',lr.group);sv('ref',lr.ref)}
+sv('ref',k.ref);sv('court',k.court);sv('judge',k.judge);const c=S.clients.find(x=>x.id===k.clientId);if(c){sv('client',c.name);sv('tel',c.tel)}}}
+if(t.id==='f_client'){const c=S.clients.find(x=>x.name===t.value.trim()),p=$('#f_tel');if(c&&p)p.value=c.tel||''}
 if(t.dataset.f){const r=S.rows.find(x=>x.id===t.dataset.id);if(r){r[t.dataset.f]=t.value;persist();if(t.dataset.f==='next')render()}}});
 document.addEventListener('input',ev=>{if(ev.target.id==='q')drawList()});
 $('#today').textContent=lab(TD,1);load();render();
