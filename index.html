@@ -53,7 +53,7 @@ th{background:var(--hi);font-weight:600}
 .rc span,.rc small{color:var(--mu);font-size:14px}
 .bd{font-style:normal;font-size:12px;background:var(--hi);color:var(--ac);padding:1px 8px;border-radius:10px;margin-inline-end:4px}
 .x{border:0;background:none;color:var(--dg);font:600 13px Cairo,Tahoma,sans-serif;cursor:pointer}
-.lk{font:600 14px Cairo,Tahoma,sans-serif;text-decoration:none;border:1px solid var(--br);border-radius:4px;padding:3px 12px;margin-inline-end:6px;color:var(--ac);background:var(--cd);display:inline-block}.lk.wa{color:#198a52;border-color:#198a52}.ac{margin-block:6px}
+.lk{font:600 14px Cairo,Tahoma,sans-serif;text-decoration:none;border:1px solid var(--br);border-radius:4px;padding:3px 12px;margin-inline-end:6px;color:var(--ac);background:var(--cd);display:inline-block}.lk.wa{color:#198a52;border-color:#198a52}.ac{margin-block:6px}.x.ed{color:var(--ac)}
 .note{font-size:13px;color:var(--mu);margin-top:16px}
 @media screen and (max-width:700px){.w{padding:10px}h1{font-size:21px}.bar .in,#wsel{width:100%}table{min-width:0}table,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--mu);border-radius:6px;margin-bottom:10px;padding:4px 8px}td{border:0;border-bottom:1px solid var(--br);text-align:start;display:flex;gap:8px;justify-content:space-between;align-items:center}td:last-child{border:0}td::before{content:attr(data-l);color:var(--mu);font-size:12px;flex:none}.ti{width:60%}}
 @page{size:A4 landscape;margin:12mm}
@@ -73,7 +73,7 @@ const T=[['sheet','جداول الجلسات'],['cases','الملفات'],['clie
 const G=['جنحي سير ابتدائي','جنحي تلبسي','اجتماعي استئنافي','تطليق للشقاق','حالة مدنية','نزاع شغل','حادث شغل','نفقة','مدني','تجاري','عقاري','إداري'];
 const TH=['المرجع','رقم الملف','القاضي','الموكل','الإجراء القديم','الإجراء الجديد','الجلسة المقبلة'];
 const F={
-rows:{t:'سطر جديد',r:['date','group','num'],f:[['date','التاريخ','date'],['group','نوع الجلسة','dl:g'],['court','المحكمة','dl:t'],['ref','المرجع'],['num','رقم الملف'],['judge','القاضي','dl:j'],['client','الموكل','dl:c'],['tel','هاتف الموكل (اختياري)','tel'],['old','الإجراء القديم']]},
+rows:{t:'سطر جديد',r:['date','group','num'],f:[['date','التاريخ','date'],['group','نوع الجلسة','dl:g'],['court','المحكمة','dl:t'],['ref','المرجع'],['num','رقم الملف'],['judge','القاضي','dl:j'],['client','الموكل','dl:c'],['tel','هاتف الموكل (اختياري)','tel'],['old','الإجراء القديم'],['nw','الإجراء الجديد'],['next','الجلسة المقبلة','date']]},
 clients:{t:'موكل جديد',r:['name'],f:[['name','الاسم الكامل'],['cin','رقم البطاقة الوطنية'],['tel','الهاتف','tel'],['notes','ملاحظات','area']]},
 cases:{t:'ملف جديد',r:['num','title','clientId'],f:[['ref','المرجع'],['num','رقم الملف'],['title','الموضوع'],['clientId','الموكل','sel:clients'],['court','المحكمة','dl:t'],['judge','القاضي','dl:j'],['type','نوع القضية','opt:مدني,جنحي,تجاري,أسرة,عقاري,إداري,شغل'],['status','الحالة','opt:جاري,مؤجل,محكوم,مغلق']]},
 appts:{t:'موعد جديد',r:['clientId','date'],f:[['clientId','الموكل','sel:clients'],['date','التاريخ','date'],['time','الساعة','time'],['subject','الموضوع']]}};
@@ -85,7 +85,7 @@ const monday=s=>addD(s,-((new Date(s+'T12:00').getDay()+6)%7));
 const nwd=s=>{const w=new Date(s+'T12:00').getDay();return w===6?addD(s,2):w===0?addD(s,1):s};
 const TD=iso(new Date()),fd=d=>d.replace(/-/g,'/');
 const lab=(d,y)=>{const x=new Date(d+'T12:00');return x.getDate()+' '+M[x.getMonth()]+(y?' '+x.getFullYear():'')};
-let S,tab='sheet',mode='day',sel=nwd(TD),wk=monday(sel),adding=null,cd=null,keep={};
+let S,tab='sheet',mode='day',sel=nwd(TD),wk=monday(sel),adding=null,cd=null,ed=null,keep={};
 function seed(){const d=nwd(TD),n=addD(d,1),a=uid(),b=uid();
 const r=(date,group,ref,num,client,old)=>({id:uid(),date,group,ref,num,judge:'',client,old,nw:'',next:''});
 return{clients:[{id:a,name:'محمد الأمين',cin:'',tel:'0661000000',notes:''},{id:b,name:'سعاد العلمي',cin:'',tel:'0662000000',notes:''}],
@@ -97,7 +97,7 @@ function persist(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}
 const cn=id=>(S.clients.find(c=>c.id===id)||{}).name||'—';
 const wa=t=>{let n=(t||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='212'+n.slice(1);else if(n.length===9)n='212'+n;return n};
 const act=t=>t?`<a class="lk" href="tel:${e(t.replace(/[^\d+]/g,''))}">اتصال</a><a class="lk wa" target="_blank" rel="noopener" href="https://wa.me/${wa(t)}?text=${encodeURIComponent('السلام عليكم')}">واتساب</a>`:'';
-function rr(r){return `<tr><td data-l="${TH[0]}">${e(r.ref)}</td><td data-l="${TH[1]}">${e(r.num)}</td><td data-l="${TH[2]}">${e(r.judge)}</td><td data-l="${TH[3]}">${e(r.client)}</td><td data-l="${TH[4]}">${e(r.old)}</td><td data-l="${TH[5]}"><input class="ti" data-f="nw" data-id="${r.id}" value="${e(r.nw)}"></td><td data-l="${TH[6]}"><input class="ti" type="date" data-f="next" data-id="${r.id}" value="${e(r.next)}"></td><td class="np">${r.next?(r.done?'<span class="mu">رُحِّل</span>':`<button class="x" data-a="carry" data-v="${r.id}">ترحيل</button>`):''}<button class="x" data-a="del" data-v="rows:${r.id}">${cd==='rows:'+r.id?'تأكيد؟':'حذف'}</button></td></tr>`}
+function rr(r){return `<tr><td data-l="${TH[0]}">${e(r.ref)}</td><td data-l="${TH[1]}">${e(r.num)}</td><td data-l="${TH[2]}">${e(r.judge)}</td><td data-l="${TH[3]}">${e(r.client)}</td><td data-l="${TH[4]}">${e(r.old)}</td><td data-l="${TH[5]}"><input class="ti" data-f="nw" data-id="${r.id}" value="${e(r.nw)}"></td><td data-l="${TH[6]}"><input class="ti" type="date" data-f="next" data-id="${r.id}" value="${e(r.next)}"></td><td class="np"><button class="x ed" data-a="edit" data-v="rows:${r.id}">تعديل</button>${r.next?(r.done?'<span class="mu">رُحِّل</span>':`<button class="x" data-a="carry" data-v="${r.id}">ترحيل</button>`):''}<button class="x" data-a="del" data-v="rows:${r.id}">${cd==='rows:'+r.id?'تأكيد؟':'حذف'}</button></td></tr>`}
 function tbl(g,d,rs){return `<h3 class="gh">${e(g)}: يوم : ${fd(d)}</h3><div class="sc"><table><thead><tr>${TH.map(x=>`<th>${x}</th>`).join('')}<th class="np"></th></tr></thead><tbody>${rs.sort((a,b)=>a.num.localeCompare(b.num)).map(rr).join('')}</tbody></table></div>`}
 function day(d){const rs=S.rows.filter(r=>r.date===d);return [...new Set(rs.map(r=>r.group))].map(g=>tbl(g,d,rs.filter(r=>r.group===g))).join('')}
 function QK(){const m=monday(TD),q=[['t','جدول اليوم',mode==='day'&&sel===TD],['tm','جدول الغد',mode==='day'&&sel===addD(TD,1)],['cw','جدول الأسبوع الحالي',mode==='week'&&wk===m],['nw','جدول الأسبوع المقبل',mode==='week'&&wk===addD(m,7)]];
@@ -110,23 +110,24 @@ const nav=mode==='day'?`<button class="btn" data-a="dp">اليوم السابق<
 const body=days.map((d,i)=>{const h=day(d);return h?(mode==='week'?`<h2 class="dn">${D[i]}</h2>`:'')+h:''}).join('')||'<p class="mu">لا توجد جلسات في هذه الفترة. أضف أول سطر.</p>';
 const ap=S.appts.filter(a=>days.includes(a.date)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(a=>`<li>${fd(a.date)} ${e(a.time)} ${e(cn(a.clientId))} ${e(a.subject)}</li>`).join('');
 return `<div class="bar np">${QK()}</div><div class="bar np"><button class="btn${mode==='day'?' pr':''}" data-a="md" data-v="day">اختيار يوم</button><button class="btn${mode==='week'?' pr':''}" data-a="md" data-v="week">اختيار أسبوع</button>${nav}<button class="btn pr" data-a="add" data-v="rows">+ سطر جديد</button><button class="btn" data-a="prt">طباعة</button></div>${adding==='rows'?formV('rows'):''}${ap?`<div class="cd np"><b>المواعيد</b><ul class="ul">${ap}</ul></div>`:''}<div class="paper"><div class="lh"><div><b>عفاف بوواشا</b><br>المحامية<br>بهيئة المحامين بالجديدة</div><div dir="ltr"><b>Maître Affaf Bouacha</b><br>Avocate au Barreau d’El Jadida</div></div>${body}</div>`}
-function formV(t){const f=F[t];
+function formV(t){const f=F[t],rec=ed?S[t].find(x=>x.id===ed):null;
+const V=k=>rec?(t==='rows'&&k==='tel'?(S.clients.find(c=>c.name===rec.client)||{}).tel||'':rec[k]||''):(keep[k]||(k==='date'?sel:''));
 const fl=f.f.map(([k,l,ty])=>{let c;
-if(ty==='area')c=`<textarea id="f_${k}" class="in" rows="2"></textarea>`;
-else if(ty&&ty.startsWith('sel:'))c=`<select id="f_${k}" class="in">${S[ty.slice(4)].map(o=>`<option value="${o.id}">${e(o.name||o.num+' '+o.title)}</option>`).join('')}</select>`;
-else if(ty&&ty.startsWith('opt:'))c=`<select id="f_${k}" class="in">${ty.slice(4).split(',').map(o=>`<option>${o}</option>`).join('')}</select>`;
-else if(ty&&ty.startsWith('dl:'))c=`<input id="f_${k}" class="in" list="dl_${ty.slice(3)}" value="${e(keep[k]||'')}">`;
-else c=`<input id="f_${k}" class="in" type="${ty||'text'}"${ty==='date'?` value="${e(keep[k]||sel)}"`:''}>`;
+if(ty==='area')c=`<textarea id="f_${k}" class="in" rows="2">${e(V(k))}</textarea>`;
+else if(ty&&ty.startsWith('sel:'))c=`<select id="f_${k}" class="in">${S[ty.slice(4)].map(o=>`<option value="${o.id}"${o.id===V(k)?' selected':''}>${e(o.name||o.num+' '+o.title)}</option>`).join('')}</select>`;
+else if(ty&&ty.startsWith('opt:'))c=`<select id="f_${k}" class="in">${ty.slice(4).split(',').map(o=>`<option${o===V(k)?' selected':''}>${o}</option>`).join('')}</select>`;
+else if(ty&&ty.startsWith('dl:'))c=`<input id="f_${k}" class="in" list="dl_${ty.slice(3)}" value="${e(V(k))}">`;
+else c=`<input id="f_${k}" class="in" type="${ty||'text'}" value="${e(V(k))}">`;
 return `<label>${l}${c}</label>`}).join('');
 const dl=`<datalist id="dl_g">${[...new Set([...G,...S.rows.map(r=>r.group)])].map(o=>`<option value="${e(o)}">`).join('')}</datalist><datalist id="dl_c">${S.clients.map(c=>`<option value="${e(c.name)}">`).join('')}</datalist><datalist id="dl_j">${judges().map(o=>`<option value="${e(o)}">`).join('')}</datalist><datalist id="dl_t">${courts().map(o=>`<option value="${e(o)}">`).join('')}</datalist>`;
-return `<div class="cd fm np"><h3>${f.t}</h3><div class="g">${fl}</div>${dl}<p id="err" class="er"></p><div class="row"><button class="btn pr" data-a="save">حفظ</button><button class="btn" data-a="cancel">إغلاق</button></div></div>`}
+return `<div class="cd fm np"><h3>${rec?'تعديل':f.t}</h3><div class="g">${fl}</div>${dl}<p id="err" class="er"></p><div class="row"><button class="btn pr" data-a="save">حفظ</button><button class="btn" data-a="cancel">إغلاق</button></div></div>`}
 function listV(){const f=F[tab],s=tab==='cases'||tab==='clients';
 return `<div class="bar"><h2>${T.find(x=>x[0]===tab)[1]}</h2>${s?'<input id="q" class="in" placeholder="بحث">':''}<button class="btn pr" data-a="add" data-v="${tab}">+ ${f.t}</button></div>${adding===tab?formV(tab):''}<div id="list"></div>`}
 function row(t,r){let h;
 if(t==='clients'){const n=S.cases.filter(c=>c.clientId===r.id).length;h=`<b>${e(r.name)}</b><span>البطاقة ${e(r.cin)||'—'}، الهاتف <bdi>${e(r.tel)||'—'}</bdi></span><span>${n} ملف</span><span class="ac">${act(r.tel)}</span><small>${e(r.notes)}</small>`}
 else if(t==='cases'){const ds=S.rows.filter(x=>x.num===r.num).flatMap(x=>[x.date,x.next]).filter(d=>d&&d>=TD).sort();h=`<b>${e(r.num)} ${e(r.title)}</b>${r.ref?`<span>المرجع ${e(r.ref)}</span>`:''}<span>${e(cn(r.clientId))}، ${e(r.court)}${r.judge?'، القاضي '+e(r.judge):''}</span><span><i class="bd">${e(r.type)}</i><i class="bd">${e(r.status)}</i></span>${ds[0]?`<small>الجلسة المقبلة ${fd(ds[0])}</small>`:''}`}
 else h=`<b>${lab(r.date,1)} ${e(r.time)}</b><span>${e(cn(r.clientId))}</span><small>${e(r.subject)}</small>`;
-const k=t+':'+r.id;return `<div class="cd rw"><div class="rc">${h}</div><button class="x" data-a="del" data-v="${k}">${cd===k?'تأكيد الحذف؟':'حذف'}</button></div>`}
+const k=t+':'+r.id;return `<div class="cd rw"><div class="rc">${h}</div><div><button class="x ed" data-a="edit" data-v="${k}">تعديل</button><button class="x" data-a="del" data-v="${k}">${cd===k?'تأكيد الحذف؟':'حذف'}</button></div></div>`}
 function drawList(){const q=(($('#q')||{}).value||'').trim().toLowerCase();let rs=S[tab];
 if(tab==='appts')rs=[...rs].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 rs=rs.filter(r=>(Object.values(r).join(' ')+cn(r.clientId)).toLowerCase().includes(q));
@@ -142,15 +143,21 @@ if(o.client&&!c){c={id:uid(),name:o.client,cin:'',tel:tl||'',notes:''};S.clients
 if(o.num){const k=S.cases.find(x=>x.num===o.num);
 if(!k)S.cases.push({id:uid(),num:o.num,ref:o.ref||'',title:o.group||'',clientId:c?c.id:'',court:o.court||'',judge:o.judge||'',type:'',status:'جاري'});
 else{if(!k.ref&&o.ref)k.ref=o.ref;if(!k.clientId&&c)k.clientId=c.id;if(!k.court&&o.court)k.court=o.court;if(!k.judge&&o.judge)k.judge=o.judge}}}
-function save1(){const f=F[adding],o={id:uid()};f.f.forEach(([k])=>o[k]=($('#f_'+k).value||'').trim());
+function save1(){const f=F[adding],o={};f.f.forEach(([k])=>o[k]=($('#f_'+k).value||'').trim());
 if(f.r.some(k=>!o[k])){$('#err').textContent='المرجو ملء الحقول الإلزامية، وإضافة موكل أولا إذا كانت القائمة فارغة';return}
-if(adding==='rows'){const tl=o.tel;delete o.tel;Object.assign(o,{nw:'',next:''});syncRow(o,tl);keep={date:o.date,group:o.group};sel=o.date;wk=monday(o.date);S.rows.push(o);persist();render();return}
-if(adding==='cases')lists(o);S[adding].push(o);persist();adding=null;render()}
+const old=ed?S[adding].find(x=>x.id===ed):null;
+if(old&&adding==='clients'&&old.name!==o.name)S.rows.forEach(r=>{if(r.client===old.name)r.client=o.name});
+if(old&&adding==='cases'&&old.num!==o.num)S.rows.forEach(r=>{if(r.num===old.num)r.num=o.num});
+if(adding==='rows'){const tl=o.tel;delete o.tel;syncRow(o,tl);if(old){if(old.next!==o.next)old.done=0;Object.assign(old,o);adding=null;ed=null}else S.rows.push({id:uid(),...o});keep={date:o.date,group:o.group};sel=o.date;wk=monday(o.date);persist();render();return}
+if(adding==='cases')lists(o);
+if(old)Object.assign(old,o);else S[adding].push({id:uid(),...o});
+persist();adding=null;ed=null;render()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
 if(a==='save'){save1();return}
 if(a==='prt'){window.print();return}
 if(a==='del'){if(cd===v){const[t,id]=v.split(':');S[t]=S[t].filter(x=>x.id!==id);persist();cd=null}else cd=v;tab==='sheet'?render():drawList();return}
-cd=null;
+if(a==='edit'){const[t,id]=v.split(':');cd=null;ed=id;adding=t;tab=t==='rows'?'sheet':t;keep={};render();scrollTo({top:0,behavior:'smooth'});return}
+cd=null;if(ed){ed=null;adding=null}
 if(a==='tab'){tab=v;adding=null}
 else if(a==='go'){const m=monday(TD);if(v==='t'){mode='day';sel=TD}else if(v==='tm'){mode='day';sel=addD(TD,1)}else if(v==='cw'){mode='week';wk=m;sel=m}else{mode='week';wk=addD(m,7);sel=wk}}
 else if(a==='md'){if(v==='day'&&mode==='week')sel=nwd(wk);mode=v;wk=monday(sel)}
